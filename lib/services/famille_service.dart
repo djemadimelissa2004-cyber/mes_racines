@@ -43,4 +43,19 @@ class FamilleService {
   static String nouvelId() {
     return DateTime.now().millisecondsSinceEpoch.toString();
   }
+  
+  static void ajouterRecette(Recette recette) {
+    recettes.add(recette);
+  }
+
+  static void modifierRecette(Recette recetteModifiee) {
+    final index = recettes.indexWhere((r) => r.id == recetteModifiee.id);
+    if (index != -1) {
+      recettes[index] = recetteModifiee;
+    }
+  }
+
+  static void supprimerRecette(String id) {
+    recettes.removeWhere((r) => r.id == id);
+  }
 }
