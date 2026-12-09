@@ -9,6 +9,13 @@ class AccueilPage extends StatefulWidget {
 }
 
 class _AccueilPageState extends State<AccueilPage> {
+    final TextEditingController _nomController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nomController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,6 +58,27 @@ class _AccueilPageState extends State<AccueilPage> {
             const Text(
               '« Gardons la mémoire de notre famille »',
               style: TextStyle(fontSize: 17, color: Couleurs.brunFonce),
+            ),
+                        const SizedBox(height: 150),
+            SizedBox(
+              width: 300,
+              child: TextField(
+                controller: _nomController,
+                decoration: InputDecoration(
+                  hintText: 'Entrez votre nom',
+                  hintStyle: const TextStyle(color: Color(0xFF9A8F85)),
+                  filled: true,
+                  fillColor: Colors.white,
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Color(0xFFD9CFC1)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Couleurs.vertOlive),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
