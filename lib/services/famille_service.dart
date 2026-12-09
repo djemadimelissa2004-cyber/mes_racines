@@ -24,4 +24,23 @@ class FamilleService {
     Recette(id: '3', titre: 'Basboussa', auteur: 'Nadia', ingredients: 'Semoule, sucre, yaourt, sirop', etapes: 'Mélanger, cuire au four, puis arroser de sirop.', duree: 50),
     Recette(id: '4', titre: 'Tajine zitoune', auteur: 'Melissa', ingredients: 'Poulet, olives vertes, carottes, citron', etapes: 'Faire revenir le poulet, ajouter les olives et laisser mijoter.', duree: 60),
   ];
+  
+  static void ajouterPersonne(Personne personne) {
+    personnes.add(personne);
+  }
+
+  static void modifierPersonne(Personne personneModifiee) {
+    final index = personnes.indexWhere((p) => p.id == personneModifiee.id);
+    if (index != -1) {
+      personnes[index] = personneModifiee;
+    }
+  }
+
+  static void supprimerPersonne(String id) {
+    personnes.removeWhere((p) => p.id == id);
+  }
+
+  static String nouvelId() {
+    return DateTime.now().millisecondsSinceEpoch.toString();
+  }
 }
