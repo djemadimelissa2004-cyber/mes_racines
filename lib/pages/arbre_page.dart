@@ -3,6 +3,8 @@ import 'package:mes_racines/services/famille_service.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
 import 'package:mes_racines/widgets/bulle_personne.dart';
+import 'package:mes_racines/pages/choix_ajout_page.dart';
+import 'package:mes_racines/widgets/bouton_racines.dart';
 
 class ArbrePage extends StatefulWidget {
   const ArbrePage({super.key});
@@ -41,6 +43,17 @@ class _ArbrePageState extends State<ArbrePage> {
                   return BullePersonne(personne: personne, onTap: () {});
                 }).toList(),
               ),
+                            const Spacer(),
+              BoutonRacines(
+                texte: 'Ajouter',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const ChoixAjoutPage()),
+                  );
+                },
+              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
