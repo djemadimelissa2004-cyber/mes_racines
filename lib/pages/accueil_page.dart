@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mes_racines/theme/couleurs.dart';
+import 'package:mes_racines/widgets/bouton_racines.dart';
 
 class AccueilPage extends StatefulWidget {
   const AccueilPage({super.key});
@@ -15,6 +16,15 @@ class _AccueilPageState extends State<AccueilPage> {
   void dispose() {
     _nomController.dispose();
     super.dispose();
+  }
+  
+  void _entrer() {
+    if (_nomController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Entrez votre nom pour continuer')),
+      );
+      return;
+    }
   }
   @override
   Widget build(BuildContext context) {
@@ -79,7 +89,10 @@ class _AccueilPageState extends State<AccueilPage> {
                   ),
                 ),
               ),
+              
             ),
+                        const SizedBox(height: 18),
+            BoutonRacines(texte: 'Entrer', onPressed: _entrer),
           ],
         ),
       ),
