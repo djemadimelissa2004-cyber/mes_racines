@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/bouton_racines.dart';
+import 'package:mes_racines/pages/arbre_page.dart';
 
 class AccueilPage extends StatefulWidget {
   const AccueilPage({super.key});
@@ -25,6 +26,10 @@ class _AccueilPageState extends State<AccueilPage> {
       );
       return;
     }
+        Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const ArbrePage()),
+    );
   }
   @override
   Widget build(BuildContext context) {
