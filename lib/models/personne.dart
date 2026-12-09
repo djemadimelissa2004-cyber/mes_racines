@@ -9,6 +9,7 @@ class Personne {
   String visibilite; // Toute la famille, Proches seulement, Juste pour moi
   String role; // Membre ou Administrateur
   bool aValider; // true si la personne attend d'être acceptée
+  List<String> histoires; // souvenirs racontés sur cette personne
 
   Personne({
     required this.id,
@@ -20,5 +21,12 @@ class Personne {
     this.visibilite = 'Toute la famille',
     this.role = 'Membre',
     this.aValider = false,
-  });
+    List<String>? histoires,
+  }) : histoires = histoires ?? [];
+
+  // Prénom + nom, par exemple "Nadia Djemadi"
+  String get nomComplet => '$prenom $nom';
+
+  // Première lettre du prénom, affichée dans la bulle
+  String get initiale => prenom.isNotEmpty ? prenom[0].toUpperCase() : '?';
 }
