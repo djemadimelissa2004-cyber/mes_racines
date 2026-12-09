@@ -21,6 +21,11 @@ class _AccueilPageState extends State<AccueilPage> {
               'Mes Racines',
               style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: Couleurs.brunFonce),
             ),
+                        SizedBox(height: 12),
+            Text(
+              '« Gardons la mémoire de notre famille »',
+              style: TextStyle(fontSize: 17, color: Couleurs.brunFonce),
+            ),
           ],
         ),
       ),
