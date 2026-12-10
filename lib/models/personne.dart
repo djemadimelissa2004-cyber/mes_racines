@@ -29,4 +29,10 @@ class Personne {
 
   // Première lettre du prénom, affichée dans la bulle
   String get initiale => prenom.isNotEmpty ? prenom[0].toUpperCase() : '?';
+  
+  int get generation {
+    if (lien.startsWith('Grand')) return 1;
+    if (['Parent', 'Oncle', 'Tante', 'Sœur et maman'].contains(lien)) return 2;
+    return 3;
+  }
 }
