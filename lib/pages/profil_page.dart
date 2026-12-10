@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mes_racines/models/personne.dart';
+import 'package:mes_racines/pages/visibilite_page.dart';
+import 'package:mes_racines/services/famille_service.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
-import 'package:mes_racines/services/famille_service.dart';
 import 'package:mes_racines/widgets/bouton_racines.dart';
 
 class ProfilPage extends StatefulWidget {
@@ -25,7 +26,7 @@ class _ProfilPageState extends State<ProfilPage> {
         foregroundColor: Couleurs.brunFonce,
         elevation: 0,
         title: const Text('Mon arbre'),
-                actions: [
+        actions: [
           IconButton(icon: const Icon(Icons.more_horiz), onPressed: _ouvrirMenu),
         ],
       ),
@@ -51,17 +52,17 @@ class _ProfilPageState extends State<ProfilPage> {
               personne.nomComplet,
               style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Couleurs.brunFonce),
             ),
-                        const SizedBox(height: 6),
+            const SizedBox(height: 6),
             Text(
               '${personne.lien} · né(e) en ${personne.anneeNaissance} à ${personne.pays}',
               style: const TextStyle(fontSize: 16, color: Couleurs.brunFonce),
             ),
-                        const SizedBox(height: 20),
+            const SizedBox(height: 20),
             Text(
               '${personne.histoires.length} histoires · ${FamilleService.recettes.where((r) => r.auteur == personne.prenom).length} recettes',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Couleurs.vertOlive),
             ),
-                        const SizedBox(height: 30),
+            const SizedBox(height: 30),
             const Text(
               'Ses histoires :',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -77,14 +78,14 @@ class _ProfilPageState extends State<ProfilPage> {
                 },
               ),
             ),
-                        BoutonRacines(texte: 'Raconter une histoire', onPressed: _raconterHistoire),
+            BoutonRacines(texte: 'Raconter une histoire', onPressed: _raconterHistoire),
             const SizedBox(height: 20),
           ],
         ),
       ),
     );
   }
-  
+
   void _raconterHistoire() {
     final controller = TextEditingController();
     showDialog(
@@ -114,7 +115,7 @@ class _ProfilPageState extends State<ProfilPage> {
       },
     );
   }
-  
+
   void _ouvrirMenu() {
     showModalBottomSheet(
       context: context,
@@ -130,7 +131,7 @@ class _ProfilPageState extends State<ProfilPage> {
             children: [
               Text(widget.personne.prenom, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               ListTile(title: const Text('✏️ Modifier les informations'), onTap: () {}),
-              ListTile(title: const Text('🔒 Qui peut voir ce profil ?'), onTap: () {}),
+              ListTile(title: const Text('🔒 Qui peut voir ce profil ?'), onTap: _ouvrirVisibilite),
               ListTile(title: const Text('📤 Partager avec un proche'), onTap: () {}),
               ListTile(title: const Text("🗑️ Supprimer de l'arbre"), onTap: _supprimer),
               const SizedBox(height: 10),
@@ -143,7 +144,16 @@ class _ProfilPageState extends State<ProfilPage> {
       },
     );
   }
-  
+
+  void _ouvrirVisibilite() async {
+    Navigator.pop(context);
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => VisibilitePage(personne: widget.personne)),
+    );
+    setState(() {});
+  }
+
   void _supprimer() {
     Navigator.pop(context);
     showDialog(
