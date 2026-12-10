@@ -132,13 +132,37 @@ class _ProfilPageState extends State<ProfilPage> {
               ListTile(title: const Text('✏️ Modifier les informations'), onTap: () {}),
               ListTile(title: const Text('🔒 Qui peut voir ce profil ?'), onTap: () {}),
               ListTile(title: const Text('📤 Partager avec un proche'), onTap: () {}),
-              ListTile(title: const Text("🗑️ Supprimer de l'arbre"), onTap: () {}),
+              ListTile(title: const Text("🗑️ Supprimer de l'arbre"), onTap: _supprimer),
               const SizedBox(height: 10),
               Center(
                 child: BoutonRacines(texte: 'Annuler', onPressed: () => Navigator.pop(context)),
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+  
+  void _supprimer() {
+    Navigator.pop(context);
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Supprimer de l'arbre ?"),
+          content: Text("${widget.personne.prenom} sera retiré(e) de l'arbre."),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Annuler')),
+            TextButton(
+              onPressed: () {
+                FamilleService.supprimerPersonne(widget.personne.id);
+                Navigator.pop(context);
+                Navigator.pop(this.context);
+              },
+              child: const Text('Supprimer', style: TextStyle(color: Colors.red)),
+            ),
+          ],
         );
       },
     );
