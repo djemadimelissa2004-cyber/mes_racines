@@ -37,9 +37,9 @@ class _ArbrePageState extends State<ArbrePage> {
               ),
               const SizedBox(height: 30),
               _ligne(1),
-              const SizedBox(height: 60),
+              const SizedBox(height: 30),
               _ligne(2),
-              const SizedBox(height: 60),
+              const SizedBox(height: 30),
               _ligne(3),
                             const Spacer(),
               BoutonRacines(
