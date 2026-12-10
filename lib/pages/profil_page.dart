@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mes_racines/models/personne.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
+import 'package:mes_racines/services/famille_service.dart';
 
 class ProfilPage extends StatefulWidget {
   final Personne personne;
@@ -50,6 +51,11 @@ class _ProfilPageState extends State<ProfilPage> {
             Text(
               '${personne.lien} · né(e) en ${personne.anneeNaissance} à ${personne.pays}',
               style: const TextStyle(fontSize: 16, color: Couleurs.brunFonce),
+            ),
+                        const SizedBox(height: 20),
+            Text(
+              '${personne.histoires.length} histoires · ${FamilleService.recettes.where((r) => r.auteur == personne.prenom).length} recettes',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Couleurs.vertOlive),
             ),
           ],
         ),
