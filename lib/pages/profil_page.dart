@@ -25,6 +25,9 @@ class _ProfilPageState extends State<ProfilPage> {
         foregroundColor: Couleurs.brunFonce,
         elevation: 0,
         title: const Text('Mon arbre'),
+                actions: [
+          IconButton(icon: const Icon(Icons.more_horiz), onPressed: _ouvrirMenu),
+        ],
       ),
       bottomNavigationBar: const BarreNavigation(ongletActif: 'Arbre'),
       body: SizedBox(
@@ -107,6 +110,35 @@ class _ProfilPageState extends State<ProfilPage> {
               child: const Text('Ajouter'),
             ),
           ],
+        );
+      },
+    );
+  }
+  
+  void _ouvrirMenu() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(widget.personne.prenom, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              ListTile(title: const Text('✏️ Modifier les informations'), onTap: () {}),
+              ListTile(title: const Text('🔒 Qui peut voir ce profil ?'), onTap: () {}),
+              ListTile(title: const Text('📤 Partager avec un proche'), onTap: () {}),
+              ListTile(title: const Text("🗑️ Supprimer de l'arbre"), onTap: () {}),
+              const SizedBox(height: 10),
+              Center(
+                child: BoutonRacines(texte: 'Annuler', onPressed: () => Navigator.pop(context)),
+              ),
+            ],
+          ),
         );
       },
     );
