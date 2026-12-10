@@ -57,6 +57,22 @@ class _ProfilPageState extends State<ProfilPage> {
               '${personne.histoires.length} histoires · ${FamilleService.recettes.where((r) => r.auteur == personne.prenom).length} recettes',
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Couleurs.vertOlive),
             ),
+                        const SizedBox(height: 30),
+            const Text(
+              'Ses histoires :',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: personne.histoires.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: const Icon(Icons.play_arrow, color: Couleurs.vertOlive),
+                    title: Text(personne.histoires[index]),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
