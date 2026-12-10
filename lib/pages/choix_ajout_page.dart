@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mes_racines/pages/formulaire_personne_page.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
 
@@ -33,7 +34,7 @@ class ChoixAjoutPage extends StatelessWidget {
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 childAspectRatio: 176 / 90,
-                children: choix.map((texte) => _tuile(texte)).toList(),
+                children: choix.map((texte) => _tuile(context, texte)).toList(),
               ),
             ),
           ],
@@ -42,15 +43,25 @@ class ChoixAjoutPage extends StatelessWidget {
     );
   }
 
-  Widget _tuile(String texte) {
-    return Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFD9CFC1)),
+  Widget _tuile(BuildContext context, String texte) {
+    return GestureDetector(
+      onTap: () {
+        if (texte == '👤 Personne') {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FormulairePersonnePage()),
+          );
+        }
+      },
+      child: Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFD9CFC1)),
+        ),
+        child: Text(texte, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
       ),
-      child: Text(texte, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
     );
   }
 }
