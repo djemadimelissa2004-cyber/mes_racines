@@ -46,6 +46,11 @@ class _ProfilPageState extends State<ProfilPage> {
               personne.nomComplet,
               style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Couleurs.brunFonce),
             ),
+                        const SizedBox(height: 6),
+            Text(
+              '${personne.lien} · né(e) en ${personne.anneeNaissance} à ${personne.pays}',
+              style: const TextStyle(fontSize: 16, color: Couleurs.brunFonce),
+            ),
           ],
         ),
       ),
