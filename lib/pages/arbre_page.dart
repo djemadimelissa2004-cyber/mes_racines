@@ -5,6 +5,7 @@ import 'package:mes_racines/widgets/barre_navigation.dart';
 import 'package:mes_racines/widgets/bulle_personne.dart';
 import 'package:mes_racines/pages/choix_ajout_page.dart';
 import 'package:mes_racines/widgets/bouton_racines.dart';
+import 'package:mes_racines/pages/profil_page.dart';
 
 class ArbrePage extends StatefulWidget {
   const ArbrePage({super.key});
@@ -66,7 +67,16 @@ class _ArbrePageState extends State<ArbrePage> {
       spacing: 30,
       alignment: WrapAlignment.center,
       children: membres.map((personne) {
-        return BullePersonne(personne: personne, onTap: () {});
+                return BullePersonne(
+          personne: personne,
+          onTap: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ProfilPage(personne: personne)),
+            );
+            setState(() {});
+          },
+        );
       }).toList(),
     );
   }
