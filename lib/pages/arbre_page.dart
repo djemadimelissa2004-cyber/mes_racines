@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:mes_racines/pages/choix_ajout_page.dart';
+import 'package:mes_racines/pages/profil_page.dart';
 import 'package:mes_racines/services/famille_service.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
-import 'package:mes_racines/widgets/bulle_personne.dart';
-import 'package:mes_racines/pages/choix_ajout_page.dart';
 import 'package:mes_racines/widgets/bouton_racines.dart';
-import 'package:mes_racines/pages/profil_page.dart';
+import 'package:mes_racines/widgets/bulle_personne.dart';
 
 class ArbrePage extends StatefulWidget {
   const ArbrePage({super.key});
@@ -41,14 +41,15 @@ class _ArbrePageState extends State<ArbrePage> {
               _ligne(2),
               const SizedBox(height: 30),
               _ligne(3),
-                            const Spacer(),
+              const Spacer(),
               BoutonRacines(
                 texte: 'Ajouter',
-                onPressed: () {
-                  Navigator.push(
+                onPressed: () async {
+                  await Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const ChoixAjoutPage()),
                   );
+                  setState(() {});
                 },
               ),
               const SizedBox(height: 20),
@@ -58,7 +59,7 @@ class _ArbrePageState extends State<ArbrePage> {
       ),
     );
   }
-  
+
   Widget _ligne(int generation) {
     final membres = FamilleService.personnes
         .where((p) => p.generation == generation && !p.aValider)
@@ -67,7 +68,7 @@ class _ArbrePageState extends State<ArbrePage> {
       spacing: 30,
       alignment: WrapAlignment.center,
       children: membres.map((personne) {
-                return BullePersonne(
+        return BullePersonne(
           personne: personne,
           onTap: () async {
             await Navigator.push(
