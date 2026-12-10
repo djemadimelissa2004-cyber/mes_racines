@@ -3,6 +3,7 @@ import 'package:mes_racines/models/personne.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/barre_navigation.dart';
 import 'package:mes_racines/services/famille_service.dart';
+import 'package:mes_racines/widgets/bouton_racines.dart';
 
 class ProfilPage extends StatefulWidget {
   final Personne personne;
@@ -73,9 +74,41 @@ class _ProfilPageState extends State<ProfilPage> {
                 },
               ),
             ),
+                        BoutonRacines(texte: 'Raconter une histoire', onPressed: _raconterHistoire),
+            const SizedBox(height: 20),
           ],
         ),
       ),
+    );
+  }
+  
+  void _raconterHistoire() {
+    final controller = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Raconter une histoire'),
+          content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(hintText: "Titre de l'histoire"),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Annuler')),
+            TextButton(
+              onPressed: () {
+                if (controller.text.trim().isNotEmpty) {
+                  setState(() {
+                    widget.personne.histoires.add(controller.text.trim());
+                  });
+                }
+                Navigator.pop(context);
+              },
+              child: const Text('Ajouter'),
+            ),
+          ],
+        );
+      },
     );
   }
 }
