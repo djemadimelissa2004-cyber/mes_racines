@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:mes_racines/models/personne.dart';
+import 'package:mes_racines/theme/couleurs.dart';
+import 'package:mes_racines/widgets/barre_navigation.dart';
+
+class ProfilPage extends StatefulWidget {
+  final Personne personne;
+
+  const ProfilPage({super.key, required this.personne});
+
+  @override
+  State<ProfilPage> createState() => _ProfilPageState();
+}
+
+class _ProfilPageState extends State<ProfilPage> {
+  @override
+  Widget build(BuildContext context) {
+    final personne = widget.personne;
+    return Scaffold(
+      backgroundColor: Couleurs.creme,
+      appBar: AppBar(
+        backgroundColor: Couleurs.creme,
+        foregroundColor: Couleurs.brunFonce,
+        elevation: 0,
+        title: const Text('Mon arbre'),
+      ),
+      bottomNavigationBar: const BarreNavigation(ongletActif: 'Arbre'),
+      body: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            Container(
+              width: 100,
+              height: 100,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE2EEE6),
+                shape: BoxShape.circle,
+                border: Border.all(color: Couleurs.vertOlive, width: 2),
+              ),
+              child: Text(personne.initiale, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              personne.nomComplet,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Couleurs.brunFonce),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
