@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mes_racines/models/personne.dart';
 import 'package:mes_racines/theme/couleurs.dart';
 import 'package:mes_racines/widgets/bouton_racines.dart';
+import 'package:mes_racines/services/famille_service.dart';
 
 class FormulairePersonnePage extends StatefulWidget {
   final Personne? personne;
@@ -36,6 +37,19 @@ class _FormulairePersonnePageState extends State<FormulairePersonnePage> {
 
   void _enregistrer() {
     if (!_formKey.currentState!.validate()) return;
+    final nouvelle = Personne(
+      id: FamilleService.nouvelId(),
+      prenom: _prenomController.text.trim(),
+      nom: _nomController.text.trim(),
+      lien: _lien,
+      anneeNaissance: int.parse(_anneeController.text.trim()),
+      pays: _paysController.text.trim(),
+    );
+    FamilleService.ajouterPersonne(nouvelle);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("${nouvelle.prenom} a été ajouté(e) à l'arbre")),
+    );
+    Navigator.popUntil(context, (route) => route.isFirst);
   }
 
   Widget _champ(TextEditingController controller, String label, {bool nombre = false}) {
