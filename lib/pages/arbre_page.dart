@@ -35,14 +35,11 @@ class _ArbrePageState extends State<ArbrePage> {
                 style: const TextStyle(fontSize: 16, color: Couleurs.brunFonce),
               ),
               const SizedBox(height: 30),
-              Wrap(
-                spacing: 30,
-                runSpacing: 40,
-                alignment: WrapAlignment.center,
-                children: FamilleService.personnes.map((personne) {
-                  return BullePersonne(personne: personne, onTap: () {});
-                }).toList(),
-              ),
+              _ligne(1),
+              const SizedBox(height: 60),
+              _ligne(2),
+              const SizedBox(height: 60),
+              _ligne(3),
                             const Spacer(),
               BoutonRacines(
                 texte: 'Ajouter',
@@ -58,6 +55,19 @@ class _ArbrePageState extends State<ArbrePage> {
           ),
         ),
       ),
+    );
+  }
+  
+  Widget _ligne(int generation) {
+    final membres = FamilleService.personnes
+        .where((p) => p.generation == generation && !p.aValider)
+        .toList();
+    return Wrap(
+      spacing: 30,
+      alignment: WrapAlignment.center,
+      children: membres.map((personne) {
+        return BullePersonne(personne: personne, onTap: () {});
+      }).toList(),
     );
   }
 }
